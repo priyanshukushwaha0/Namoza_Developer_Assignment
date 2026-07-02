@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expert Orthopaedic Consultation | OrthoNow Bengaluru</title>
+    <style>
+        /* Mobile-First, High-Performance CSS */
+        :root {
+            --primary: #0056b3;
+            --primary-hover: #004494;
+            --text-main: #333333;
+            --text-light: #666666;
+            --bg-light: #f8f9fa;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            color: var(--text-main);
+            line-height: 1.6;
+            background-color: var(--bg-light);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            max-width: 480px; /* Optimized for mobile feel */
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            padding: 32px 24px;
+            margin-top: 20px;
+            width: 100%;
+        }
+        .trust-badge {
+            font-size: 0.85rem;
+            color: var(--primary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            display: block;
+        }
+        h1 {
+            font-size: 1.75rem;
+            line-height: 1.2;
+            margin-bottom: 12px;
+            color: #111;
+        }
+        p.subhead {
+            font-size: 1rem;
+            color: var(--text-light);
+            margin-bottom: 24px;
+        }
+        .form-group { margin-bottom: 16px; }
+        label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0,86,179,0.1);
+        }
+        button {
+            width: 100%;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+            margin-top: 8px;
+        }
+        button:hover { background-color: var(--primary-hover); }
+        .trust-element {
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px solid #eee;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+        #thank-you-state {
+            display: none;
+            text-align: center;
+            padding: 40px 10px;
+        }
+        .success-icon {
+            font-size: 3rem;
+            color: #28a745;
+            margin-bottom: 16px;
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <!-- Booking Form State -->
+        <div id="booking-state">
+            <span class="trust-badge">Bengaluru's Premier Orthopaedic Chain</span>
+            <h1>Don't let back or knee pain stall your career.</h1>
+            <p class="subhead">Get an expert orthopaedic opinion. Book your priority consultation at one of our 9 clinics today.</p>
+            
+            <form id="consultation-form">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" required placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Mobile Number</label>
+                    <input type="tel" id="phone" name="phone" required pattern="[0-9]{10}" placeholder="10-digit mobile number">
+                </div>
+                <button type="submit" id="submit-btn">Book My Consultation</button>
+            </form>
+
+            <div class="trust-element">
+                <strong>9 Clinics in Bengaluru, Hyderabad & Chennai</strong><br>
+                Over 10,000+ patients treated successfully.
+            </div>
+        </div>
+
+        <!-- Thank You State -->
+        <div id="thank-you-state">
+            <div class="success-icon">✓</div>
+            <h2>Request Received</h2>
+            <p style="color: var(--text-light); margin-top: 12px;">Thank you for reaching out. An OrthoNow care coordinator will call you shortly to confirm your preferred time and clinic.</p>
+        </div>
+    </main>
+
+    <script>
+        // Form Handling & GTM DataLayer Push
+        document.getElementById('consultation-form').addEventListener('submit', function(e) {
+            e.preventDefault(); 
+
+            // Gather Data
+            const patientName = document.getElementById('name').value;
+            const patientPhone = document.getElementById('phone').value;
+
+            // Fire GTM dataLayer push
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({
+                'event': 'consultation_form_submitted',
+                'lead_city': 'Bengaluru', 
+                'target_audience': 'working_professionals',
+                'form_type': 'minimal_2_field'
+            });
+
+            // Log for verification
+            console.log("DataLayer Push Fired:", window.dataLayer[window.dataLayer.length - 1]);
+
+            // UI Transition without page reload
+            document.getElementById('booking-state').style.display = 'none';
+            document.getElementById('thank-you-state').style.display = 'block';
+        });
+    </script>
+</body>
+</html>
